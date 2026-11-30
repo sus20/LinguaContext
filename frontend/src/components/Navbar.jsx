@@ -1,8 +1,6 @@
 import logo from "../assets/logo.png";
 import "./Navbar.css";
-import { NavLink } from "react-router-dom"; 
-
-
+import { NavLink } from "react-router-dom";
 
 function Navbar() {
   return (
@@ -13,9 +11,9 @@ function Navbar() {
       </div>
 
       <nav className="nav-links">
-        <NavLink to = "/library"> My Library</NavLink>
-        <NavLink to = "/words"> My Words</NavLink>
-        <NavLink to = "/review"> Review</NavLink>
+        <NavLink to="/library"> My Library</NavLink>
+        <NavLink to="/vocabulary"> Vocabulary</NavLink>
+        <NavLink to="/review"> Review</NavLink>
       </nav>
     </header>
   );
