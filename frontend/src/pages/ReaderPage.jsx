@@ -8,6 +8,7 @@ import { explainWord } from "../api/explain.api";
 import "./ReaderPage.css";
 import { cleanWord } from "../utils/cleanWord";
 import WordPopup from "../components/WordPopup";
+import { saveWord } from "../api/words.api";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -22,11 +23,11 @@ function ReaderPage() {
   const [error, setError] = useState(null);
 
   function zoomIn() {
-    setScale((s) => Math.min(s + 0.25, 3)); // bigger, but max 300%
+    setScale((prev) => Math.min(prev + 0.25, 3)); // bigger, but max 300%
   }
 
   function zoomOut() {
-    setScale((s) => Math.max(s - 0.25, 0.5)); // smaller, but min 50%
+    setScale((prev) => Math.max(prev - 0.25, 0.5)); // smaller, but min 50%
   }
 
   // load the PDF from the backend
@@ -77,25 +78,57 @@ function ReaderPage() {
 
     const line = selection.anchorNode?.parentElement?.textContent || word;
 
+    // get the page number of the selected text
+    const pageElement =
+      selection.anchorNode?.parentElement?.closest(".pdf-page");
+    const pageNumber = Number(pageElement?.dataset?.page);
+
+    console.log("PageNumber:", pageNumber);
+
     // where is the word on the screen? -> put the popup under it.
     const rect = selection.getRangeAt(0).getBoundingClientRect();
     const x = Math.min(rect.left, window.innerWidth - 340); // not outside on the right
     const y = Math.min(rect.bottom + 8, window.innerHeight - 380); // not outside at the bottom
 
     // open the popup at once, with "Asking u:ai.."
-    setPopup({ word, sentence: line, x, y, loading: true });
+    setPopup({ word, sentence: line, pageNumber, x, y, loading: true });
 
     // ask u:ai, then put the answer into the popup
     try {
       const result = await explainWord(word, line);
-      setPopup((old) =>
-        old && old.word === word ? { ...old, loading: false, result } : old,
+      
+      setPopup((prev) =>
+        prev && prev.word === word ? { ...prev, loading: false, result } : prev,
       );
     } catch (error) {
-      setPopup((old) =>
-        old && old.word === word
-          ? { ...old, loading: false, error: error.message }
-          : old,
+      setPopup((prev) =>
+        prev && prev.word === word
+          ? { ...prev, loading: false, error: error.message }
+          : prev,
+      );
+    }
+  }
+
+  async function handleSave() {
+    if (!popup?.result) return; // no u:ai answer yet → nothing to save
+
+    setPopup((prev) => ({ ...prev, saving: true, saveError: "" }));
+
+    try {
+      await saveWord({
+        document_id: Number(documentId),
+        word: popup.word,
+        context_sentence: popup.sentence,
+        page_number: popup.pageNumber,
+        translation: popup.result.translation,
+        word_type: popup.result.word_type,
+        explanation: popup.result.explanation,
+        sentence_translation: popup.result.sentence_translation,
+      });
+      setPopup((prev) => prev && { ...prev, saving: false, saved: true });
+    } catch (error) {
+      setPopup(
+        (prev) => prev && { ...prev, saving: false, saveError: error.message },
       );
     }
   }
@@ -127,7 +160,7 @@ function ReaderPage() {
             <PdfPage key={i} pdf={pdf} pageNumber={i + 1} scale={scale} />
           ))}
       </div>
-      {popup && <WordPopup popup={popup} onClose={() => setPopup(null)} />}
+      {popup && <WordPopup popup={popup} onClose={() => setPopup(null)} onSave={handleSave} />}
     </div>
   );
 }
