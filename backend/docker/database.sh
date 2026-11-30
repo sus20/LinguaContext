@@ -5,7 +5,7 @@ cd "$(dirname "$0")" || exit 1
 
 case "$1" in
   up)
-    docker compose -f docker-compose.database.yml up -d
+    docker compose -f docker-compose.database.yml up -d --wait
     ;;
   down)
     docker compose -f docker-compose.database.yml down
