@@ -82,7 +82,11 @@ function PdfPage({ pdf, pageNumber, scale }) {
 
   return (
     // keep the canvas and selectable text layer together
-    <div className="pdf-page" style={{ "--scale-factor": scale }}>
+    <div
+      className="pdf-page"
+      data-page={pageNumber}
+      style={{ "--scale-factor": scale }}
+    >
       <canvas ref={canvasRef} />
       <div ref={textLayerRef} className="textLayer" />
     </div>
