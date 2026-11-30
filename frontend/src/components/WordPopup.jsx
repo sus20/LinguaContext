@@ -1,8 +1,19 @@
 import "./WordPopup.css";
 
-// Shows the u:ai answer for one selected word
-function WordPopup({ popup, onClose }) {
-  const { word, sentence, x, y, loading, result, error } = popup;
+// shows the u:ai answer for one selected word
+function WordPopup({ popup, onClose, onSave }) {
+  const {
+    word,
+    sentence,
+    x,
+    y,
+    loading,
+    result,
+    error,
+    saving,
+    saved,
+    saveError,
+  } = popup;
 
   return (
     <div className="word-popup" style={{ left: x, top: y }}>
@@ -29,11 +40,18 @@ function WordPopup({ popup, onClose }) {
           <p className="word-popup-sentence">„{sentence}“</p>
           <p className="word-popup-muted">→ {result.sentence_translation}</p>
 
+          {saveError && <p className="word-popup-error">{saveError}</p>}
+
           <button
             className="word-popup-save"
-            onClick={() => console.log("Save comes in W2:", word)}
+            onClick={onSave}
+            disabled={saving || saved}
           >
-            + Save word with this context
+            {saved
+              ? "Saved ✓"
+              : saving
+                ? "Saving…"
+                : "+ Save word with this context"}
           </button>
         </>
       )}
