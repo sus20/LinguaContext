@@ -6,9 +6,10 @@ from app.schemas import WordCreate, WordOut
 from app.routers.documents import UPLOAD_DIR
 from app.services.pdf_validation import validate_page, validate_sentence
 from app.services.word_operations import (
-    get_document,
-    find_existing_word,
     create_word,
+    find_existing_word,
+    get_all_words,
+    get_document,
 )
 
 router = APIRouter(prefix="/words", tags=["words"])
@@ -31,3 +32,7 @@ def save_word(data: WordCreate, response: Response, db: Session = Depends(get_db
         return existing
 
     return create_word(db, data)
+
+@router.get("", response_model=list[WordOut])
+def get_words(db: Session = Depends(get_db)):
+    return get_all_words(db)
