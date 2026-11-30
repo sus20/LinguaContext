@@ -1,0 +1,49 @@
+.word-list{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.word-card{
+    padding: 16px 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.word-card-top{
+    display: flex;
+    justify-content:  space-between;
+    align-items: baseline;
+}
+
+.word-card-top h3{
+    margin: 0;
+    color: var(--navy);
+}
+
+.word-type{
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.word-translation{
+    margin: 2px 0 10px;
+    font-weight: 600;
+}
+
+.word-sentence{
+    margin: 0;
+    font-style: italic;
+}
+
+.word-muted {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.word-source {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
