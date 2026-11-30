@@ -43,3 +43,8 @@ def create_word(db: Session, data: WordCreate) -> Word:
         raise
 
     return word
+
+
+def get_all_words(db: Session) -> list[Word]:
+    """return all saved words, newest first"""
+    return db.query(Word).order_by(Word.created_at.desc()).all()
