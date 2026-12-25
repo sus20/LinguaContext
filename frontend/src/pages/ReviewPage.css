@@ -49,3 +49,31 @@
 .flashcard-muted{
     color: var(--muted);
 }
+
+.blank {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--blue-dark);
+  letter-spacing: 1px;
+}
+
+.choices{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.choice-btn {
+  padding: 14px;
+  border: 1.5px solid var(--blue-dark);
+  border-radius: 8px;
+  background: white;
+  color: var(--navy);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choice-btn:hover {
+  background: #eef3f9;
+}
