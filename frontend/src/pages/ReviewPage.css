@@ -28,3 +28,24 @@
     margin: 24px 0 0;
     color: var(--muted)
 }
+
+.flashcard-btn {
+    margin-top: 24px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    background: var(--navy);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.flashcard-answer{
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.flashcard-muted{
+    color: var(--muted);
+}
