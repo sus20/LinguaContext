@@ -16,14 +16,6 @@
     line-height: 1.6;
 }
 
-.flashcard-sentence mark{
-    background: #dbe7f5;
-    font-weight: 700;
-    font-style: normal;
-    padding: 0 4px;
-    border-radius: 4px;
-}
-
 .flashcard-question{
     margin: 24px 0 0;
     color: var(--muted)
@@ -74,6 +66,22 @@
   cursor: pointer;
 }
 
-.choice-btn:hover {
-  background: #eef3f9;
+.choice-btn:not(:disabled):hover {
+    background: #eef3f9;
+}
+
+.choice-btn.correct{
+  background: #3d8b5a;
+  border-color: #3d8b5a;
+  color: white;
+}
+
+.choice-btn.wrong {
+  background: #c0564b;
+  border-color: #c0564b;
+  color: white;
+}
+
+.choice-btn:disabled {
+  cursor: default;
 }

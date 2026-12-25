@@ -2,19 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { getWords } from "../api/words.api";
 import "./ReviewPage.css";
 
-function highlightWord(sentence, word) {
-  const index = sentence.toLowerCase().indexOf(word.toLowerCase());
-
-  if (index === -1) return sentence;
-
-  return (
-    <>
-      {sentence.slice(0, index)}
-      <mark>{sentence.slice(index, index + word.length)}</mark>
-      {sentence.slice(index + word.length)}
-    </>
-  );
-}
 
 function blankWord(sentence, word) {
   const index = sentence.toLowerCase().indexOf(word.toLowerCase());
@@ -66,7 +53,7 @@ function makeChoices(cards, currentCard) {
 function ReviewPage() {
   const [cards, setCards] = useState([]);
   const [index, setIndex] = useState(0);
-  const [showAnswer, setShowAnswer] = useState(false);
+  const [selectedChoice, setSelectedChoice] = useState(null);
 
   useEffect(() => {
     async function loadCards() {
@@ -82,9 +69,18 @@ function ReviewPage() {
     [cards, card],
   );
 
+  const answered = selectedChoice !== null;
+
   function nextCard() {
     setIndex(index + 1);
-    setShowAnswer(false);
+    setSelectedChoice(null);
+  }
+
+  function choiceClass(choice) {
+    if (!answered) return "choice-btn";
+    if (choice === card.word) return "choice-btn correct";
+    if (choice === selectedChoice) return "choice-btn wrong";
+    return "choice-btn";
   }
 
   return (
@@ -104,21 +100,20 @@ function ReviewPage() {
             Which word fits? (meaning: {card.translation})
           </p>
 
-          {!showAnswer && (
-            <div className="choices">
-              {choices.map((choice) => (
-                <button
-                  key={choice}
-                  className="choice-btn"
-                  onClick={() => setShowAnswer(true)}
-                >
-                  {choice}
-                </button>
-              ))}
-            </div>
-          )}
+          <div className="choices">
+            {choices.map((choice) => (
+              <button
+                key={choice}
+                className={choiceClass(choice)}
+                onClick={() => setSelectedChoice(choice)}
+                disabled={answered}
+              >
+                {choice}
+              </button>
+            ))}
+          </div>
 
-          {showAnswer && (
+          {answered && (
             <div className="flashcard-answer">
               <p>
                 <strong>{card.word_type}</strong> · {card.translation}
