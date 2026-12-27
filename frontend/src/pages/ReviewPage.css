@@ -85,3 +85,8 @@
 .choice-btn:disabled {
   cursor: default;
 }
+
+a.flashcard-btn {
+  display: inline-block;
+  text-decoration: none;
+}
