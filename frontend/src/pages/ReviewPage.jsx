@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { getWords } from "../api/words.api";
 import "./ReviewPage.css";
-
 
 function blankWord(sentence, word) {
   const index = sentence.toLowerCase().indexOf(word.toLowerCase());
@@ -71,16 +71,42 @@ function ReviewPage() {
 
   const answered = selectedChoice !== null;
 
-  function nextCard() {
-    setIndex(index + 1);
-    setSelectedChoice(null);
-  }
+  const uniqueWords = new Set(cards.map((card) => card.word));
+  const uniqueWordCount = uniqueWords.size;
 
   function choiceClass(choice) {
     if (!answered) return "choice-btn";
     if (choice === card.word) return "choice-btn correct";
     if (choice === selectedChoice) return "choice-btn wrong";
     return "choice-btn";
+  }
+
+  function nextCard() {
+    setIndex(index + 1);
+    setSelectedChoice(null);
+  }
+
+  // Fewer than 3 words → we can't make 3 answer buttons yet
+  if (uniqueWordCount < TOTAL_CHOICE_COUNT) {
+    return (
+      <main className="page">
+        <h1>Review</h1>
+
+        <div className="flashcard">
+          <p className="flashcard-sentence">📚 Almost there!</p>
+
+          <p className="flashcard-question">
+            You have {uniqueWordCount}{" "}
+            {uniqueWordCount === 1 ? "word" : "words"}. Save at least{" "}
+            {TOTAL_CHOICE_COUNT} words to start the review.
+          </p>
+
+          <Link to="/library" className="flashcard-btn">
+            Go to my Library
+          </Link>
+        </div>
+      </main>
+    );
   }
 
   return (
