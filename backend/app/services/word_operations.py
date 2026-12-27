@@ -48,3 +48,24 @@ def create_word(db: Session, data: WordCreate) -> Word:
 def get_all_words(db: Session) -> list[Word]:
     """return all saved words, newest first"""
     return db.query(Word).order_by(Word.created_at.desc()).all()
+
+def get_word(db: Session, word_id: int) -> Word:
+    """Find one saved word or raise an error."""
+    word = db.get (Word, word_id)
+
+    if word is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Word not found"
+        )
+    return word
+
+def delete_word(db: Session, word:Word) -> None:
+    """Delete a saved word form the database."""
+
+    try:
+        db.delete(word)
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
