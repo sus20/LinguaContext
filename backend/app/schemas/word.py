@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -39,3 +40,6 @@ class WordOut(BaseModel):
     leitner_box: int
     next_review_at: datetime
     created_at: datetime
+
+class ReviewRequest(BaseModel):
+    rating: Literal["again", "good", "easy"]
