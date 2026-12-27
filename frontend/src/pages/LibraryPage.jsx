@@ -29,8 +29,6 @@ function LibraryPage() {
       // upload the pdf to the backend
       const answer = await uploadDocument(file);
 
-      console.log("Backend resoponse:", answer);
-
       // Navigate using the document ID
       navigate(`/read/${answer.document.id}`);
     } catch (error) {
