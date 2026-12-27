@@ -22,3 +22,14 @@ export async function getWords() {
   const response = await fetch(`${API_BASE_URL}/words`);
   return response.json();
 }
+
+// Delete one saved word
+export async function deleteWord(wordId) {
+  const response = await fetch(`${API_BASE_URL}/words/${wordId}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error("Could not delete the word");
+  }
+}
